@@ -1001,8 +1001,8 @@ export const componentArt: Record<ComponentId, Record<Lang, Art>> = {
     },
   },
   sessions: {
-    en: { kind: "code", title: "read session://3f61d0b7/timeline", lines: pastTimeline("en") },
-    zh: { kind: "code", title: "read session://3f61d0b7/timeline", lines: pastTimeline("zh") },
+    en: { kind: "code", title: "read sessions://3f61d0b7/timeline", lines: pastTimeline("en") },
+    zh: { kind: "code", title: "read sessions://3f61d0b7/timeline", lines: pastTimeline("zh") },
   },
   peers: {
     en: {

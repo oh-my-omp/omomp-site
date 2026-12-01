@@ -198,8 +198,8 @@ delivery:
         en: Past sessions can be read and queried
         zh: 查询过往会话
       lede:
-        en: omp-sessions reads any session through session:// and queries all of them with DuckDB SQL. omp-peers asks live sessions in other omp processes side questions.
-        zh: omp-sessions 经 session:// 读取任一会话，并用 DuckDB SQL 查询全部会话。omp-peers 向其他 omp 进程里的在线会话旁路提问。
+        en: omp-sessions reads any session through sessions:// and queries all of them with DuckDB SQL. omp-peers asks live sessions in other omp processes side questions.
+        zh: omp-sessions 经 sessions:// 读取任一会话，并用 DuckDB SQL 查询全部会话。omp-peers 向其他 omp 进程里的在线会话旁路提问。
     silent:
       title:
         en: Completion is checked at handoff and turn end

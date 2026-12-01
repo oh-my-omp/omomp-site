@@ -100,7 +100,7 @@ export const home = {
         },
         after: [
           { en: "Eval cells query the session history with SQL through `session_query`", zh: "eval 单元格通过 `session_query` 用 SQL 查询会话历史" },
-          { en: "`read` and `grep` open other sessions through `session://` paths", zh: "`read` 和 `grep` 通过 `session://` 路径打开其他会话" },
+          { en: "`read` and `grep` open other sessions through `sessions://` paths", zh: "`read` 和 `grep` 通过 `sessions://` 路径打开其他会话" },
         ],
       },
       {
