@@ -162,7 +162,7 @@
      - `omp-ask-ng`：内嵌全屏决策面板微缩切片（含 `Where / What / How` 栏、两个带 `Tradeoff` 对比的选项卡片及推荐高亮）。
      - `omp-todo-ng`：内嵌 Tern 待办面板微缩切片（含 `PHASE` 分组、`15m` 预算标签、已完成项旁绑定的 git commit SHA）。
      - `omp-actual-terminal`：内嵌 Tern 终端 Console 微缩切片（含运行中 PTY 会话标签、`Agent` 与 `You` 共用输入指示）。
-     - `omp-sessions`：内嵌 `session://` 路径与 DuckDB SQL 查询结果表微缩切片。
+     - `omp-sessions`：内嵌 `sessions://` 路径与 DuckDB SQL 查询结果表微缩切片。
      - `omp-peers`：内嵌多进程会话在线列表与 `peer_ask` 旁路问答气泡切片。
      - 三个独立产品卡（`omp-playbooks`、`omp-dispatch`、`omp-remote-build`）：占大尺寸卡片，分别内嵌“YAML 块与 Tern 卡片双栏视图”、“Issue 树到独立 Owner/Judge 状态流转轨”、“本机多 Worktree 到远端容器镜像映射面板”。
 
