@@ -388,8 +388,8 @@ sessions:
   layer: agent
   seam: delivery
   line:
-    en: Every session on the machine can be read as session:// and queried in SQL.
-    zh: 本机每个会话都能用 session:// 读取，用 SQL 查询。
+    en: Every session on the machine can be read as sessions:// and queried in SQL.
+    zh: 本机每个会话都能用 sessions:// 读取，用 SQL 查询。
 
 peers:
   name: omp-peers
