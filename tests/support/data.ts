@@ -40,6 +40,10 @@ function compareVariants(en: unknown, zh: unknown, path: string, violations: Dat
   if (typeof en !== "object" || en === null || typeof zh !== "object" || zh === null) return;
   const enRecord: Readonly<Record<string, unknown>> = { ...en };
   const zhRecord: Readonly<Record<string, unknown>> = { ...zh };
+  if (enRecord["kind"] !== zhRecord["kind"]) {
+    violations.push({ kind: "translation-shape", path, detail: `en kind ${String(enRecord["kind"])}, zh kind ${String(zhRecord["kind"])}` });
+    return;
+  }
   const enKeys = Object.keys(enRecord).filter((key) => translationAids[key] !== true).sort();
   const zhKeys = Object.keys(zhRecord).filter((key) => translationAids[key] !== true).sort();
   if (enKeys.join() !== zhKeys.join()) {
