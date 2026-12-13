@@ -265,9 +265,12 @@ const tabArts: Readonly<Record<string, readonly Art[]>> = {
     padding: 26px 26px 22px;
   }
   .card[data-repo="omp-ask-ng"],
-  .card[data-repo="omp-playbooks"],
-  .card[data-repo="omp-dispatch"] {
+  .card[data-repo="omp-playbooks"] {
     grid-column: span 8;
+  }
+  .card[data-repo="omp-sessions"],
+  .card[data-repo="omp-peers"] {
+    grid-column: span 6;
   }
   .card[data-repo="omp-remote-build"] {
     grid-column: 1 / -1;
@@ -390,7 +393,6 @@ const tabArts: Readonly<Record<string, readonly Art[]>> = {
     }
     .card[data-repo="omp-ask-ng"],
     .card[data-repo="omp-playbooks"],
-    .card[data-repo="omp-dispatch"],
     .card[data-repo="omp-remote-build"] {
       grid-column: 1 / -1;
     }
@@ -426,7 +428,6 @@ const tabArts: Readonly<Record<string, readonly Art[]>> = {
       grid-template-columns: minmax(0, 1fr);
       gap: 0.7em;
     }
-    .card[data-repo="omp-dispatch"] .ca,
     .card[data-repo="omp-playbooks"] .ca,
     .card[data-repo="omp-sessions"] .ca,
     .card[data-repo="omp-todo-ng"] .ca,

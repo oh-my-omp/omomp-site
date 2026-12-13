@@ -75,17 +75,6 @@ export const repos: readonly Repo[] = [
     },
   },
   {
-    name: "omp-dispatch",
-    kind: "product",
-    seams: [],
-    page: "/products/dispatch/",
-    art: { from: "product", id: "dispatch" },
-    line: {
-      en: "Hand over an issue tree: a fresh session delivers each ticket, a fresh judge rules on it.",
-      zh: "交出一棵 issue 树：每张工单由新会话交付，由新判定者裁决。",
-    },
-  },
-  {
     name: "omp-sessions",
     kind: "plugin",
     seams: ["delivery"],

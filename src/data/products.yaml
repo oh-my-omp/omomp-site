@@ -69,79 +69,8 @@ playbooks:
           en: compiled prompt · status + report
           zh: 编译提示词 · 状态与报告
         dir: both
-dispatch:
-  order: 2
-  name: omp-dispatch
-  repo: https://github.com/oh-my-omp/omp-dispatch
-  headline:
-    en: Fresh sessions deliver your issue tree
-    zh: 整棵工单树，由新会话交付
-  tagline:
-    en: "Hand over a GitHub issue tree: each ticket is delivered by a new session, and every verdict comes from a new judge."
-    zh: 交出一棵 GitHub issue 树：每张工单由新会话交付，每次裁决都由新的判定者做出。
-  intro:
-    en: Click the link an issue carries, or let a GitHub App event fire, and a coordinator session opens for that issue. It turns the tree into tickets and walks each one through a workflow you can rewrite.
-    zh: 点击 issue 里的链接，或由 GitHub App 事件触发，就会为该 issue 开一个协调者会话。它把整棵树拆成工单，按一份你可以改写的工作流逐单推进。
-  sections:
-    - title:
-        en: Tickets follow a workflow
-        zh: 工单按工作流推进
-      points:
-        - en: A YAML workflow walks each ticket from PR through checks, review and merge.
-          zh: YAML 工作流带每张工单走完开 PR、检查、评审与合并。
-    - title:
-        en: Every judge is a new session
-        zh: 每个判定者都是新会话
-      points:
-        - en: A judge rules on one exact commit; a new push voids earlier approvals.
-          zh: 判定者只裁决一个确定的提交；新的推送让旧批准作废。
-    - title:
-        en: GitHub confirms every write
-        zh: 写入以 GitHub 回读为准
-      points:
-        - en: Each write is logged first and counts only after GitHub reads it back.
-          zh: 每次写入先落盘记录，GitHub 回读确认后才算数。
-  roles:
-    hub:
-      name:
-        en: Coordinator
-        zh: 协调者
-      role:
-        en: Convenes tickets, sets dependencies, rules on escalations.
-        zh: 编排工单、设定依赖、裁决升级上来的问题。
-    around:
-      - name:
-          en: You
-          zh: 你
-        role:
-          en: File the issue tree and click its link.
-          zh: 写好 issue 树，点一下链接。
-        edge:
-          en: issue tree + link
-          zh: 工单树与启动链接
-        dir: in
-      - name:
-          en: Owner
-          zh: 负责人
-        role:
-          en: A one-shot session that delivers one ticket.
-          zh: 一次性会话，交付一张工单。
-        edge:
-          en: ticket brief · branch + submit
-          zh: 工单简报 · 分支与提交
-        dir: both
-      - name:
-          en: Judge
-          zh: 判定者
-        role:
-          en: A fresh session that rules on one exact commit.
-          zh: 全新会话，只对一个确定的提交做裁决。
-        edge:
-          en: seat brief · verdict
-          zh: 席位简报 · 裁决
-        dir: both
 remote-build:
-  order: 3
+  order: 2
   name: omp-remote-build
   repo: https://github.com/oh-my-omp/omp-remote-build
   headline:

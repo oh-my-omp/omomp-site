@@ -77,17 +77,17 @@ describe("oracles reject tampered output", () => {
     const dir = await mkdtemp("/tmp/omomp-site-dist-");
     scratch.push(dir);
     await cp(join(root, "dist"), dir, { recursive: true });
-    await rm(join(dir, "products/dispatch/index.html"));
+    await rm(join(dir, "products/playbooks/index.html"));
     const tamperedSite = await loadSite(dir);
     const tamperedPages = parsePages(tamperedSite, config);
     expect(routeViolations(tamperedPages, routes)).toEqual([
-      { kind: "missing-page", route: "/products/dispatch/" },
-      { kind: "missing-translation", route: "/zh/products/dispatch/", twin: "/products/dispatch/" },
+      { kind: "missing-page", route: "/products/playbooks/" },
+      { kind: "missing-translation", route: "/zh/products/playbooks/", twin: "/products/playbooks/" },
     ]);
     expect(linkViolations(tamperedSite, tamperedPages, config)).toContainEqual({
       kind: "broken-link",
-      from: "products/playbooks/index.html",
-      url: "/omomp-site/products/dispatch/",
+      from: "products/remote-build/index.html",
+      url: "/omomp-site/products/playbooks/",
     });
   });
 

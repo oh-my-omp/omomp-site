@@ -15,7 +15,6 @@ const order: readonly RepairCard[] = [
   "omp-todo-ng",
   "omp-sessions",
   "omp-playbooks",
-  "omp-dispatch",
   "omp-remote-build",
 ];
 const listed: readonly RepairListed[] = ["omp-actual-terminal", "omp-peers"];
@@ -84,7 +83,8 @@ const rail: readonly RailStop[] = seams.map((s) => ({ label: s.data.short[lang],
   .card:hover {
     border-color: var(--line-strong);
   }
-  .card[data-repo="omp-config"] {
+  .card[data-repo="omp-config"],
+  .card[data-repo="omp-remote-build"] {
     grid-column: span 2;
   }
   .ct {
@@ -166,7 +166,8 @@ const rail: readonly RailStop[] = seams.map((s) => ({ label: s.data.short[lang],
       grid-template-columns: minmax(0, 1fr);
     }
     .card,
-    .card[data-repo="omp-config"] {
+    .card[data-repo="omp-config"],
+    .card[data-repo="omp-remote-build"] {
       grid-column: auto;
       height: auto;
       padding-bottom: 16px;

@@ -12,8 +12,8 @@ export const preview = {
         zh: "给 Oh My Pi（omp）编码代理和 Tern 终端用的插件。",
       },
       {
-        en: "omp-config checks every step of a task; omp-playbooks, omp-dispatch and omp-remote-build each run a whole workflow.",
-        zh: "omp-config 检查任务的每一步；omp-playbooks、omp-dispatch、omp-remote-build 各自跑完一整条工作流。",
+        en: "omp-config checks every step of a task; omp-playbooks and omp-remote-build each run a whole workflow.",
+        zh: "omp-config 检查任务的每一步；omp-playbooks 和 omp-remote-build 各自跑完一整条工作流。",
       },
     ],
     primary: { en: "See the demo", zh: "查看演示" },
@@ -77,7 +77,6 @@ export type RepairCard =
   | "omp-todo-ng"
   | "omp-sessions"
   | "omp-playbooks"
-  | "omp-dispatch"
   | "omp-remote-build";
 
 export type RepairListed = "omp-actual-terminal" | "omp-peers";
@@ -102,10 +101,6 @@ export const repairLines: Readonly<Record<RepairCard, Text>> = {
   "omp-playbooks": {
     en: "Design in one YAML file, then **launch it block by block**.",
     zh: "在一个 YAML 里写设计，再**逐块启动执行**。",
-  },
-  "omp-dispatch": {
-    en: "Hand over an issue tree; **fresh sessions deliver and judge each issue**.",
-    zh: "交出一棵 issue 树，**每个 issue 由新会话交付、再由新会话验收**。",
   },
   "omp-remote-build": {
     en: "Edit locally; **build and test in a remote container**.",
@@ -153,13 +148,6 @@ export const repairArt = {
       { en: "Rate limiter", zh: "限流器" },
       { en: "429 tests", zh: "429 测试" },
       { en: "Orders route", zh: "orders 路由" },
-    ],
-  },
-  dispatch: {
-    steps: [
-      { en: "Delivered", zh: "已交付" },
-      { en: "Judging", zh: "验收中" },
-      { en: "Merged", zh: "已合并" },
     ],
   },
   remote: {

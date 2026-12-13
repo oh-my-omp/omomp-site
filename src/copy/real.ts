@@ -63,19 +63,15 @@ export const real = {
     },
   },
   products: {
-    title: { en: "Three products, one workflow each", zh: "三个产品，各管一条工作流" },
+    title: { en: "Two products, one workflow each", zh: "两个产品，各管一条工作流" },
     lede: {
-      en: "Plugins change one session. Each product takes a whole job: a design, an issue tree, a build.",
-      zh: "插件改的是一次会话；产品接的是一整件事：一份设计、一棵 issue 树、一次构建。",
+      en: "Plugins change one session. Each product takes a whole job: a design or a build.",
+      zh: "插件改的是一次会话；产品接的是一整件事：一份设计或一次构建。",
     },
     lines: {
       "omp-playbooks": {
         en: "Write the design with the agent in one YAML file, then launch it block by block.",
         zh: "和代理在一个 YAML 里写设计，再逐块启动执行。",
-      },
-      "omp-dispatch": {
-        en: "Hand over an issue tree: a fresh session delivers each issue, and another fresh session judges it.",
-        zh: "交出一棵 issue 树：每个 issue 由一个新会话交付，再由另一个新会话验收。",
       },
       "omp-remote-build": {
         en: "Edit on your machine; build and test in a remote container per worktree.",

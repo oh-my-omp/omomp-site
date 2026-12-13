@@ -1,10 +1,9 @@
-import { For, Show } from "solid-js";
+import { For } from "solid-js";
 import type { Lang } from "../i18n";
 import { labels } from "./labels";
-import { dispatchScene, dispatchStage, type DispatchIssue } from "./dispatch-stage-data";
 import "../styles/home-slices.css";
 
-export type ProductArtId = "playbooks" | "dispatch" | "remote-build";
+export type ProductArtId = "playbooks" | "remote-build";
 
 type PbState = "done" | "running" | "todo";
 
@@ -94,60 +93,6 @@ function Playbooks(props: { lang: Lang }) {
   );
 }
 
-function Dispatch(props: { lang: Lang }) {
-  const d = () => dispatchStage[props.lang];
-  const ticketOf = (i: DispatchIssue) => (i.ticket.kind === "state" ? i.ticket.name : null);
-  return (
-    <div class="hp hp-dp">
-      <div class="hp-tree">
-        <div class="hp-issue root">
-          <span class="n">#{d().umbrella.n}</span>
-          <span>{d().umbrella.title}</span>
-        </div>
-        <For each={d().children}>
-          {(c) => (
-            <div class="hp-issue" classList={{ live: ticketOf(c) !== null }}>
-              <span class="n">#{c.n}</span>
-              <span>{c.title}</span>
-              <em>{ticketOf(c) ?? d().waiting}</em>
-            </div>
-          )}
-        </For>
-      </div>
-      <ol class="hp-rail" aria-label={d().ticket}>
-        <For each={d().states}>
-          {(s) => (
-            <li class={`m-${s.mark}`}>
-              <i />
-              <span>{s.name}</span>
-              <Show when={s.meta}>{(meta) => <code>{meta()}</code>}</Show>
-            </li>
-          )}
-        </For>
-      </ol>
-      <div class="hp-gate">
-        <div class="hp-gate-head">{d().driftCaption}</div>
-        <div class="hp-gate-row old">
-          {d().oldFingerprintLabel} <code>{dispatchScene.oldSha}</code>
-        </div>
-        <div class="hp-gate-row old">
-          <span>{d().voided}</span>
-        </div>
-        <div class="hp-gate-row">
-          {d().newFingerprintLabel} <code>{dispatchScene.newSha}</code>
-        </div>
-        <For each={dispatchScene.newVerdicts}>
-          {(v) => (
-            <div class="hp-gate-row">
-              {v.role} <em>{v.status}</em>
-            </div>
-          )}
-        </For>
-      </div>
-    </div>
-  );
-}
-
 const rbCopy: Readonly<
   Record<Lang, { readonly here: string; readonly sync: string; readonly host: string; readonly main: string; readonly agent: string; readonly none: string }>
 > = {
@@ -212,8 +157,6 @@ export default function HomeProductArt(props: { lang: Lang; id: ProductArtId }) 
   switch (props.id) {
     case "playbooks":
       return <Playbooks lang={props.lang} />;
-    case "dispatch":
-      return <Dispatch lang={props.lang} />;
     case "remote-build":
       return <RemoteBuild lang={props.lang} />;
   }

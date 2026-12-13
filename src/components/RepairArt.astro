@@ -101,26 +101,6 @@ const a = repairArt;
     )
   }
   {
-    name === "omp-dispatch" && (
-      <div class="tree">
-        <code class="chip root">#47</code>
-        <svg class="fork" width="221" height="44" viewBox="0 0 221 44" fill="none">
-          <path d="M110.5 0V44M31 44V30Q31 22 39 22H182Q190 22 190 30V44" />
-        </svg>
-        <code class="chip c1">#48</code>
-        <code class="chip c2">#49</code>
-        <code class="chip c3">#50</code>
-        <ol class="steps">
-          {a.dispatch.steps.map((s, i) => (
-            <li class:list={{ past: i === 0, now: i === 1 }}>
-              <span>{t(s, lang)}</span>
-            </li>
-          ))}
-        </ol>
-      </div>
-    )
-  }
-  {
     name === "omp-remote-build" && (
       <div class="rb">
         <span class="local">{t(a.remote.local, lang)}</span>
@@ -381,83 +361,6 @@ const a = repairArt;
   }
   .sheet em {
     font-style: normal;
-    color: var(--accent);
-  }
-
-  .tree .chip {
-    position: absolute;
-    display: grid;
-    place-items: center;
-    width: 62px;
-    height: 32px;
-    border: 1px solid var(--line-strong);
-    border-radius: 8px;
-    background: var(--bg-raised);
-  }
-  .tree .root {
-    left: 103.5px;
-    top: 6px;
-  }
-  .tree .fork {
-    position: absolute;
-    left: 24px;
-    top: 38px;
-  }
-  .tree .fork path {
-    stroke: var(--line-strong);
-  }
-  .tree .c1 {
-    left: 24px;
-    top: 82px;
-  }
-  .tree .c2 {
-    left: 103.5px;
-    top: 82px;
-  }
-  .tree .c3 {
-    left: 183px;
-    top: 82px;
-  }
-  .tree .steps {
-    position: absolute;
-    left: 47px;
-    top: 150px;
-    display: grid;
-    gap: 22px;
-  }
-  .tree .steps::before {
-    content: "";
-    position: absolute;
-    left: 7.5px;
-    top: -22px;
-    bottom: -80px;
-    border-left: 1px solid var(--line-strong);
-  }
-  .tree .steps li {
-    position: relative;
-    width: 16px;
-    height: 16px;
-    border: 1.5px solid var(--dim);
-    border-radius: 50%;
-    background: var(--card);
-  }
-  .tree .steps .past {
-    border-color: var(--muted);
-    background: var(--muted);
-  }
-  .tree .steps .now {
-    border-color: var(--accent);
-    background: radial-gradient(var(--accent) 0 3.5px, var(--card) 4px);
-  }
-  .tree .steps span {
-    position: absolute;
-    left: 28px;
-    top: -1px;
-    font-size: 12.5px;
-    line-height: 16px;
-    white-space: nowrap;
-  }
-  .tree .steps .now span {
     color: var(--accent);
   }
 

@@ -54,11 +54,11 @@ describe("product catalog", () => {
 
   test("a product page pointing elsewhere, a product missing from repos.ts and a product repo without a page are reported", () => {
     const tampered = [
-      ...repos.filter((repo) => repo.name !== "omp-remote-build").map((repo) => (repo.name === "omp-dispatch" ? { ...repo, page: "/products/playbooks/" } : repo)),
+      ...repos.filter((repo) => repo.name !== "omp-remote-build").map((repo) => (repo.name === "omp-playbooks" ? { ...repo, page: "/products/remote-build/" } : repo)),
       { name: "omp-extra", kind: "product" as const, page: "/products/extra/" },
     ];
     expect(catalogViolations(tampered, products, repoUrl)).toEqual([
-      { kind: "catalog-mismatch", subject: "products.yaml dispatch", detail: "omp-dispatch links to /products/playbooks/, expected /products/dispatch/" },
+      { kind: "catalog-mismatch", subject: "products.yaml playbooks", detail: "omp-playbooks links to /products/remote-build/, expected /products/playbooks/" },
       { kind: "catalog-mismatch", subject: "products.yaml remote-build", detail: "omp-remote-build is not in src/data/repos.ts" },
       { kind: "catalog-mismatch", subject: "omp-extra", detail: "kind product without an entry in src/data/products.yaml" },
     ]);
